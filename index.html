@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Cormorant+SC:wght@700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body data-view="home">
 <div class="stage" aria-hidden="true"></div>
@@ -49,7 +49,15 @@
 <footer data-t="keys">Сумаар сонгоно, Enter дарж орно, Esc дарж буцна</footer>
 <div class="wipe" aria-hidden="true"><i></i><i></i><b></b></div>
 <noscript><p class="panel">Цэсийг ажиллуулахын тулд JavaScript-ээ асаана уу. Төслүүд: <a href="https://github.com/shikitowa0217">GitHub</a></p></noscript>
-<script src="content.js"></script>
-<script src="main.js"></script>
+<script>
+  // Browsers keep files for about 10 minutes. content.js is always fetched fresh;
+  // after editing style.css or main.js, raise its ?v= number in this file.
+  for (const src of [`content.js?t=${Date.now()}`, "main.js?v=3"]) {
+    const s = document.createElement("script");
+    s.src = src;
+    s.async = false; // keep the order: content first
+    document.body.append(s);
+  }
+</script>
 </body>
 </html>

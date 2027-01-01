@@ -11,3 +11,8 @@
 ```powershell
 Start-Process .\index.html   # opens the site in the default browser
 ```
+
+## Засварлах
+
+- `content.js`-ийг зассан бол өөр юм хийх шаардлагагүй, browser үргэлж шинийг нь татна.
+- `style.css` эсвэл `main.js`-ийг зассан бол `index.html` доторх `?v=3` гэсэн тоог нэмэгдүүлнэ (`?v=4` гэх мэт). Тэгэхгүй бол browser хуучин файлаа 10 минут орчим ашиглана.
