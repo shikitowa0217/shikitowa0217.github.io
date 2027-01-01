@@ -8,36 +8,25 @@ const SITE = {
   links: [],
 
   text: {
-    "hero.text": {
-      mn: "Software engineer. Вэб систем, 3D интерфэйс хөгжүүлж, Linux орчноо өөрийнхөөрөө тохируулдаг.",
-      en: "Software engineer. I build web systems and 3D interfaces, and shape my own Linux desktop.",
-    },
-    "projects.title": { mn: "Төслүүд", en: "Projects" },
-    "projects.sub": { mn: "Карт сонгоод дэлгэрэнгүйг үзээрэй", en: "Pick a card to see the details" },
-    "tools.title": { mn: "Технологи", en: "Tools" },
-    "tools.sub": { mn: "Юуг юугаар хийснийг үзээрэй", en: "See what each project is built with" },
-    "tools.used": { mn: "Ашигласан төслүүд", en: "Used in" },
-    "contact.title": { mn: "Холбогдох", en: "Contact" },
-    "contact.sub": { mn: "Код, шинэ төслүүд GitHub дээр бий", en: "Code and newer projects on GitHub" },
+    "title": { mn: "Вэб систем, 3D интерфэйс хөгжүүлдэг software engineer", en: "Software engineer building web systems and 3D interfaces" },
+    "intro": { mn: "Linux орчноо өөрийнхөөрөө тохируулдаг.", en: "I also shape my own Linux desktop." },
+    "projects": { mn: "Төслүүд", en: "Projects" },
+    "tools": { mn: "Технологи", en: "Tools" },
+    "about": { mn: "Миний тухай", en: "About me" },
+    "contact": { mn: "Холбогдох", en: "Contact" },
     "contact.text": { mn: "Код, шинэ төслүүд минь GitHub дээр бий.", en: "My code and newer projects are on GitHub." },
-    "about.title": { mn: "Миний тухай", en: "About me" },
-    "back": { mn: "Буцах", en: "Back" },
-    "sound": { mn: "Дуу", en: "Sound" },
-    "menu": { mn: "Үндсэн цэс", en: "Main menu" },
-    "keys": { mn: "Сумаар сонгоно, Enter дарж орно, Esc дарж буцна", en: "Arrows to choose, Enter to open, Esc to go back" },
     "live": { mn: "Сайтыг үзэх", en: "Visit site" },
     "code": { mn: "Код", en: "Code" },
   },
 
-  // id: used in the address (#office). short: the name on the card.
-  // card: a 3:4 picture (600x800), image: a wide one (about 1200 px). Without them, `commands` is shown instead.
-  // tags: every name here that is also in `tools` below links the project to that tool.
+  // color: the panel. ink: text on it, "#fff" or a dark colour, whichever reads better.
+  // image: a screenshot about 1200 px wide. cutout: true for a picture with a transparent background.
+  // Without an image, `commands` is shown as a terminal.
   projects: [
     {
-      id: "xmas",
       name: "Cosplay X-Mas with Tsakhirmaa",
-      short: "Cosplay X-Mas",
-      card: "img/card-xmas.webp",
+      color: "#1459d9",
+      ink: "#fff",
       image: "img/xmas.webp",
       text: {
         mn: "2027 оны 1 сарын 17-ны косплей өдөрлөгийн сайт. Тасалбар захиалга, QPay төлбөр, косплей тэмцээний бүртгэл, зохион байгуулагчдын админ хэсэгтэй.",
@@ -48,10 +37,9 @@ const SITE = {
       code: "https://github.com/shikitowa0217/tsakhirmaa-xmas2026",
     },
     {
-      id: "optcg",
       name: "Tsakhirmaa Cup: One Piece Card Game",
-      short: "Tsakhirmaa Cup",
-      card: "img/card-optcg.webp",
+      color: "#f4bd3a",
+      ink: "#1d1405",
       image: "img/optcg.webp",
       text: {
         mn: "Картын тоглоомын тэмцээний бүртгэлийн сайт. Өөрийн гэсэн дизайнтай ч backend, нэвтрэлт нь өдөрлөгийн сайттай нэг.",
@@ -62,11 +50,11 @@ const SITE = {
       code: "https://github.com/shikitowa0217/tsakhirmaa-xmas2026/tree/HEAD/optcg",
     },
     {
-      id: "office",
       name: "Office",
-      short: "Office",
-      card: "img/card-office.webp",
-      image: "img/office.webp",
+      color: "#a9dd7c",
+      ink: "#14240a",
+      image: "img/island.webp",
+      cutout: true,
       text: {
         mn: "AI bot-уудын ажлын төлөвийг хоёр давхар 3D байшин дотор шууд харуулна. Ажил эхлэхэд bot шатаар өгсөж, ширээндээ сууна.",
         en: "Shows what AI bots are doing, live, inside a two-storey 3D house. When work starts, the bot climbs the stairs and sits down at the desk.",
@@ -75,9 +63,9 @@ const SITE = {
       code: "https://github.com/shikitowa0217/Office",
     },
     {
-      id: "hyprland",
       name: "Arch + Hyprland setup",
-      short: "Hyprland",
+      color: "#3a3d46",
+      ink: "#fff",
       commands: ["./setup end4_dots", "./setup hyprland", "./setup sddm", "./setup cursor", "./setup kitty"],
       text: {
         mn: "Arch Linux дээрх Hyprland орчныг скриптээр суулгадаг тохиргоо. Дэлгэц, нэвтрэх хэсэг, курсор, терминалаас хэрэгтэйгээ сонгоод суулгана.",
