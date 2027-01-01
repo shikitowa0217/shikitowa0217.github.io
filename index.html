@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shiki portfolio</title>
+<meta name="claude:search" content="Personal developer portfolio site in Mongolian with an English switch. Shows projects with screenshots, the tools behind them, a short bio and a GitHub link. Bright green and blossom pink, led by a 3D cutaway house.">
+<meta name="description" content="Shiki, software engineer. Вэб систем, 3D интерфэйс, Linux орчны төслүүд.">
+<meta property="og:title" content="Shiki, software engineer">
+<meta property="og:description" content="Вэб систем, 3D интерфэйс, Linux орчны төслүүд.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shikitowa0217.github.io/img/og.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500&family=Rubik:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a class="logo" href="#top">Shiki</a>
+    <a href="#projects" data-t="nav.projects">Төслүүд</a>
+    <a href="#tools" data-t="nav.tools">Технологи</a>
+    <a hidden href="#about" data-t="nav.about">Миний тухай</a>
+    <button id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="top">
+    <div class="intro">
+      <h1 data-t="hero.title">Сайн уу, би Shiki</h1>
+      <p data-t="hero.text">Software engineer. Вэб систем, 3D интерфэйс хөгжүүлж, Linux орчноо өөрийнхөөрөө тохируулдаг.</p>
+      <p class="acts"><a class="btn" href="#projects" data-t="hero.cta">Төслүүдийг үзэх</a><a class="btn alt" data-github>GitHub</a></p>
+    </div>
+    <picture>
+      <source media="(max-width:1000px)" srcset="img/hero-m.webp" width="1100" height="894">
+      <img src="img/hero.webp" width="2420" height="1170" data-alt="hero.alt" alt="Office төслийн 3D байшин, сакура модод">
+    </picture>
+  </section>
+  <section class="band" id="projects">
+    <h2 data-t="projects.title">Төслүүд</h2>
+    <div id="list"></div>
+  </section>
+  <section class="band pink" id="tools">
+    <h2 data-t="tools.title">Эдгээр төсөлд ашигласан технологи</h2>
+    <dl id="stack"></dl>
+  </section>
+  <section class="band" id="about" hidden>
+    <h2 data-t="about.title">Миний тухай</h2>
+    <div id="bio"></div>
+  </section>
+</main>
+<footer class="band">
+  <h2 data-t="contact.title">Холбогдох</h2>
+  <p data-t="contact.text">Код, шинэ төслүүд минь GitHub дээр бий.</p>
+  <p class="acts" id="links"></p>
+</footer>
+<noscript><p class="band">Төслүүдийг харахын тулд JavaScript-ээ асаана уу.</p></noscript>
+<script src="content.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
