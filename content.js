@@ -9,7 +9,7 @@ const SITE = {
 
   text: {
     "title": { mn: "Вэб систем, 3D интерфэйс хөгжүүлдэг software engineer", en: "Software engineer building web systems and 3D interfaces" },
-    "intro": { mn: "Linux орчноо өөрийнхөөрөө тохируулдаг.", en: "I also shape my own Linux desktop." },
+    "intro": { mn: "Чирж эргүүлээрэй. Дээр нь дарвал сакура хийсэнэ.", en: "Drag to spin it. Tap to shake the cherry trees." },
     "projects": { mn: "Төслүүд", en: "Projects" },
     "tools": { mn: "Технологи", en: "Tools" },
     "about": { mn: "Миний тухай", en: "About me" },
@@ -27,7 +27,7 @@ const SITE = {
       name: "Cosplay X-Mas with Tsakhirmaa",
       color: "#1459d9",
       ink: "#fff",
-      image: "img/xmas.webp",
+      image: "img/xmas-tall.webp",
       text: {
         mn: "2027 оны 1 сарын 17-ны косплей өдөрлөгийн сайт. Тасалбар захиалга, QPay төлбөр, косплей тэмцээний бүртгэл, зохион байгуулагчдын админ хэсэгтэй.",
         en: "Site for a cosplay event on 17 January 2027, with ticket orders, QPay payments, contest registration and an admin area for the organisers.",
@@ -40,7 +40,7 @@ const SITE = {
       name: "Tsakhirmaa Cup: One Piece Card Game",
       color: "#f4bd3a",
       ink: "#1d1405",
-      image: "img/optcg.webp",
+      image: "img/optcg-tall.webp",
       text: {
         mn: "Картын тоглоомын тэмцээний бүртгэлийн сайт. Өөрийн гэсэн дизайнтай ч backend, нэвтрэлт нь өдөрлөгийн сайттай нэг.",
         en: "Registration site for a card game tournament. It has its own design but shares one backend and sign-in with the event site.",
@@ -54,7 +54,7 @@ const SITE = {
       color: "#a9dd7c",
       ink: "#14240a",
       image: "img/island.webp",
-      cutout: true,
+      house: true, // shows the live 3D house; the image is used where 3D is not available
       text: {
         mn: "AI bot-уудын ажлын төлөвийг хоёр давхар 3D байшин дотор шууд харуулна. Ажил эхлэхэд bot шатаар өгсөж, ширээндээ сууна.",
         en: "Shows what AI bots are doing, live, inside a two-storey 3D house. When work starts, the bot climbs the stairs and sits down at the desk.",
