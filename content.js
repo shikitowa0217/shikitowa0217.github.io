@@ -8,12 +8,10 @@ const SITE = {
   links: [],
 
   text: {
-    "hero.title": { mn: "Сайн уу, би Shiki", en: "Hi, I'm Shiki" },
     "hero.text": {
       mn: "Software engineer. Вэб систем, 3D интерфэйс хөгжүүлж, Linux орчноо өөрийнхөөрөө тохируулдаг.",
       en: "Software engineer. I build web systems and 3D interfaces, and shape my own Linux desktop.",
     },
-    "hero.alt": { mn: "Сакура модтой арал дээрх 3D байшин", en: "A 3D house on a floating island with cherry trees" },
     "projects.title": { mn: "Төслүүд", en: "Projects" },
     "projects.sub": { mn: "Карт сонгоод дэлгэрэнгүйг үзээрэй", en: "Pick a card to see the details" },
     "tools.title": { mn: "Технологи", en: "Tools" },
@@ -31,13 +29,12 @@ const SITE = {
     "code": { mn: "Код", en: "Code" },
   },
 
-  // id: used in the address (#office). short: the name on the card. kind: web, three or linux (card colour).
+  // id: used in the address (#office). short: the name on the card.
   // card: a 3:4 picture (600x800), image: a wide one (about 1200 px). Without them, `commands` is shown instead.
   // tags: every name here that is also in `tools` below links the project to that tool.
   projects: [
     {
       id: "xmas",
-      kind: "web",
       name: "Cosplay X-Mas with Tsakhirmaa",
       short: "Cosplay X-Mas",
       card: "img/card-xmas.webp",
@@ -52,7 +49,6 @@ const SITE = {
     },
     {
       id: "optcg",
-      kind: "web",
       name: "Tsakhirmaa Cup: One Piece Card Game",
       short: "Tsakhirmaa Cup",
       card: "img/card-optcg.webp",
@@ -67,7 +63,6 @@ const SITE = {
     },
     {
       id: "office",
-      kind: "three",
       name: "Office",
       short: "Office",
       card: "img/card-office.webp",
@@ -81,7 +76,6 @@ const SITE = {
     },
     {
       id: "hyprland",
-      kind: "linux",
       name: "Arch + Hyprland setup",
       short: "Hyprland",
       commands: ["./setup end4_dots", "./setup hyprland", "./setup sddm", "./setup cursor", "./setup kitty"],

@@ -24,7 +24,7 @@
     audio ??= new AudioContext();
     notes.forEach((hz, i) => {
       const at = audio.currentTime + i * 0.06, osc = audio.createOscillator(), vol = audio.createGain();
-      osc.type = "triangle";
+      osc.type = "sine";
       osc.frequency.value = hz;
       vol.gain.setValueAtTime(0.09, at);
       vol.gain.exponentialRampToValueAtTime(0.001, at + 0.28);
@@ -33,19 +33,18 @@
       osc.stop(at + 0.3);
     });
   }
-  const sfx = { move: () => play(880), open: () => play(660, 990, 1320), back: () => play(660, 440) };
+  const sfx = { move: () => play(1760, 2637), open: () => play(440, 1319, 2637), back: () => play(1319, 440) };
 
   /* ---------- Drawing ---------- */
   const terminal = (p) => `<pre>${p.commands.map((c) => `<span>$</span> ${esc(c)}`).join("\n")}</pre>`;
 
   function drawMenu() {
-    const art = { projects: "img/card-xmas.webp", tools: "img/card-office.webp", contact: "img/island.webp" };
-    $("menu").innerHTML = views.slice(1).map((v) => `<a class="banner ${v}" href="#${v}">
-      <span class="face"><img src="${art[v]}" alt=""><b>${esc(t(v + ".title"))}</b><small>${esc(t(v + ".sub"))}</small></span></a>`).join("");
+    $("menu").innerHTML = views.slice(1).map((v) => `<a class="item ${v}" href="#${v}">
+      <b>${esc(t(v + ".title"))}</b><small>${esc(t(v + ".sub"))}</small></a>`).join("");
   }
 
   function drawHand() {
-    $("hand").innerHTML = SITE.projects.map((p) => `<button type="button" class="card ${p.kind}" data-id="${esc(p.id)}">
+    $("hand").innerHTML = SITE.projects.map((p) => `<button type="button" class="card" data-id="${esc(p.id)}">
       <span class="art">${p.card ? `<img src="${esc(p.card)}" alt="">` : "<i>$_</i>"}</span><b>${esc(p.short)}</b></button>`).join("");
   }
 
@@ -55,7 +54,7 @@
     $("detail").innerHTML = `<div class="shot">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="1200" height="679">` : terminal(p)}</div>
       <div><h2>${esc(p.name)}</h2><p>${esc(p.text[lang])}</p>
       <ul class="tags">${p.tags.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      <p class="acts">${p.live ? link(p.live, t("live"), "gold") : ""}${p.code ? link(p.code, t("code"), "") : ""}</p></div>`;
+      <p class="acts">${p.live ? link(p.live, t("live"), "main") : ""}${p.code ? link(p.code, t("code"), "") : ""}</p></div>`;
   }
 
   function drawTools() {
@@ -68,17 +67,17 @@
     for (const b of all(".skill")) b.setAttribute("aria-pressed", b.dataset.tool === tool);
     const hits = SITE.projects.filter((p) => p.tags.includes(tool));
     $("used").innerHTML = `<h2>${esc(tool)}</h2><p>${esc(t("tools.used"))}</p>
-      ${hits.map((p) => `<a class="row ${p.kind}" href="#${esc(p.id)}">${p.card ? `<img src="${esc(p.card)}" alt="">` : "<i>$_</i>"}<b>${esc(p.short)}</b></a>`).join("")}`;
+      ${hits.map((p) => `<a class="row" href="#${esc(p.id)}">${p.card ? `<img src="${esc(p.card)}" alt="">` : "<i>$_</i>"}<b>${esc(p.short)}</b></a>`).join("")}`;
   }
 
   function drawContact() {
     const about = SITE.about.sample ? "" : `<h2>${esc(t("about.title"))}</h2>${SITE.about.text[lang].map((p) => `<p>${esc(p)}</p>`).join("")}`;
     $("card").innerHTML = `${about}<h1 tabindex="-1">${esc(t("contact.title"))}</h1><p>${esc(t("contact.text"))}</p>
-      <p class="acts">${[{ label: "GitHub", url: SITE.github }, ...SITE.links].map((l, i) => link(l.url, l.label, i ? "" : "gold")).join("")}</p>`;
+      <p class="acts">${[{ label: "GitHub", url: SITE.github }, ...SITE.links].map((l, i) => link(l.url, l.label, i ? "" : "main")).join("")}</p>`;
   }
 
   function label() {
-    $("where").textContent = view === "home" ? "Shiki" : t(view + ".title");
+    $("where").textContent = view === "home" ? "" : t(view + ".title");
     document.title = view === "home" ? "Shiki portfolio" : `${t(view + ".title")} | Shiki portfolio`;
   }
 
@@ -115,7 +114,7 @@
       label();
       scrollTo(0, 0);
       if (first) return;
-      const target = view === "home" ? document.querySelector(`.banner.${from}`) : $(view).querySelector("h1");
+      const target = view === "home" ? document.querySelector(`.item.${from}`) : $(view).querySelector("h1");
       target?.focus({ preventScroll: true });
     };
     clearTimeout(timer);
@@ -158,7 +157,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === "Escape" && view !== "home") { location.hash = "home"; return; }
     const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    const items = { home: all(".banner"), projects: all(".card"), tools: all(".skill") }[view];
+    const items = { home: all(".item"), projects: all(".card"), tools: all(".skill") }[view];
     if (!step || !items) return;
     // On the project screen, up and down still scroll the page.
     if (view === "projects" && /Up|Down/.test(e.key)) return;
@@ -170,10 +169,6 @@
     if (view === "home") sfx.move(); else to.click();
   });
 
-  $("star").setAttribute("d", [0, 1, 2].map((k) => `M${[0, 1, 2, 3].map((i) => {
-    const a = ((k * 30 + i * 90) * Math.PI) / 180;
-    return `${(Math.cos(a) * 258).toFixed(1)} ${(Math.sin(a) * 258).toFixed(1)}`;
-  }).join("L")}Z`).join(""));
   drawAll();
   show(true);
 }
