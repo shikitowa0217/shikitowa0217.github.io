@@ -140,3 +140,22 @@ pre span{color:#ff5d76}
   .card>b{font-size:13.5px;min-height:58px;letter-spacing:-.02em}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 3D: scene.js adds .gl to the body once the canvas runs */
+#scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.gl #scene{opacity:1}
+.gl:not([data-view=home]) #scene{opacity:.5}
+.gl[data-view=contact] #scene{opacity:.34}
+.gl .stage::after{display:none}
+.gl .logo{opacity:0;animation:none;cursor:pointer}
+.gl.moving .wipe i{display:none}
+.gl main{perspective:1100px}
+.gl.moving main>section{animation:through .68s both}
+@keyframes through{36%{opacity:0;transform:translateZ(420px) rotateX(-9deg)}37%{opacity:0;transform:translateZ(-700px) rotateX(9deg)}to{opacity:1;transform:none}}
+#detail{perspective:1000px}
+.shot{transform:rotateY(calc(9deg + var(--mx,0)*9deg)) rotateX(calc(var(--my,0)*-7deg));transform-origin:30% 50%;box-shadow:-18px 26px 50px #000a}
+.item:is(:hover,:focus-visible) b{scale:1.06}
+.item b{transition:scale .2s}
+.card{transform:perspective(700px) translateZ(calc(var(--far,0)*-26px)) rotateY(calc(var(--d,0)*-15deg + var(--mx,0)*10deg)) rotateX(calc(var(--my,0)*-8deg));transition:translate .2s,transform .35s cubic-bezier(.2,.7,.1,1)}
+@media(max-width:860px){.shot{transform:none}.card{transform:perspective(500px) rotateY(calc(var(--d,0)*-9deg))}}
+main>section{scroll-margin-top:200px} /* the address hash must not scroll the top bar away */

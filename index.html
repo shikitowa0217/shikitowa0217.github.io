@@ -15,10 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Cormorant+SC:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body data-view="home">
-<div class="stage" aria-hidden="true"></div>
+<div class="stage" aria-hidden="true"><canvas id="scene"></canvas></div>
 <header>
   <a class="plate" id="back" href="#home"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg><span data-t="back">Буцах</span></a>
   <p id="where"></p>
@@ -51,8 +51,8 @@
 <noscript><p class="panel">Цэсийг ажиллуулахын тулд JavaScript-ээ асаана уу. Төслүүд: <a href="https://github.com/shikitowa0217">GitHub</a></p></noscript>
 <script>
   // Browsers keep files for about 10 minutes. content.js is always fetched fresh;
-  // after editing style.css or main.js, raise its ?v= number in this file.
-  for (const src of [`content.js?t=${Date.now()}`, "main.js?v=3"]) {
+  // after editing style.css, main.js or scene.js, raise its ?v= number in this file.
+  for (const src of [`content.js?t=${Date.now()}`, "main.js?v=4", "vendor/logo-path.js", "vendor/three-0.187.js", "scene.js?v=4"]) {
     const s = document.createElement("script");
     s.src = src;
     s.async = false; // keep the order: content first

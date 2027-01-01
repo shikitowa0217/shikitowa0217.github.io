@@ -50,7 +50,12 @@
 
   function drawDetail() {
     const p = SITE.projects.find((x) => x.id === project);
-    for (const c of all(".card")) c.setAttribute("aria-pressed", c.dataset.id === project);
+    const at = SITE.projects.indexOf(p);
+    all(".card").forEach((c, i) => {
+      c.setAttribute("aria-pressed", i === at);
+      c.style.setProperty("--d", i - at); // distance from the chosen card turns it in 3D
+      c.style.setProperty("--far", Math.abs(i - at));
+    });
     $("detail").innerHTML = `<div class="shot">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="1200" height="679">` : terminal(p)}</div>
       <div><h2>${esc(p.name)}</h2><p>${esc(p.text[lang])}</p>
       <ul class="tags">${p.tags.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
@@ -118,6 +123,7 @@
       target?.focus({ preventScroll: true });
     };
     clearTimeout(timer);
+    document.body.dataset.to = next; // scene.js starts moving before the content changes
     if (first || calm.matches) return swap();
     (next === "home" ? sfx.back : sfx.open)();
     document.body.classList.remove("moving");
@@ -152,6 +158,14 @@
     $("sound").setAttribute("aria-pressed", sound);
     sfx.open();
   });
+
+  // The pointer tilts the project picture and the cards (see --mx and --my in style.css).
+  if (!calm.matches && matchMedia("(pointer: fine)").matches) {
+    addEventListener("pointermove", (e) => {
+      document.body.style.setProperty("--mx", (e.clientX / innerWidth) * 2 - 1);
+      document.body.style.setProperty("--my", (e.clientY / innerHeight) * 2 - 1);
+    }, { passive: true });
+  }
 
   addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
